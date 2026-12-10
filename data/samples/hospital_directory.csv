@@ -1,0 +1,11 @@
+department,head_doctor,floor,visiting_hours,phone_extension,services
+Cardiology,Dr. Arvind Mehta,2nd Floor East Wing,9:00 AM - 6:00 PM (Mon-Sat),2201,"ECG, 2D Echo, Stress Testing, Angioplasty Consultation"
+Orthopedics,Dr. Neha Kulkarni,1st Floor West Wing,10:00 AM - 5:00 PM (Mon-Sat),2104,"Fracture Care, Joint Replacement, Sports Physiotherapy"
+Pediatrics,Dr. Rohan Verma,Ground Floor Block B,8:30 AM - 8:00 PM (Daily),2015,"Child Immunization, Growth Checkups, Neonatal Care"
+Dermatology,Dr. Priya Nair,3rd Floor North Wing,10:30 AM - 4:30 PM (Mon-Fri),2310,"Allergy Testing, Acne & Eczema Treatment, Mole Screening"
+Neurology,Dr. Siddharth Rao,4th Floor East Wing,9:30 AM - 5:30 PM (Mon-Sat),2408,"EEG, Migraine Clinic, Stroke Rehabilitation"
+Ophthalmology,Dr. Ananya Sen,2nd Floor West Wing,9:00 AM - 5:00 PM (Mon-Sat),2219,"Vision Testing, Cataract Surgery, Glaucoma Screening"
+ENT,Dr. Kabir Sharma,1st Floor North Wing,10:00 AM - 6:00 PM (Mon-Sat),2118,"Audiometry, Sinus Endoscopy, Hearing Aid Fitting"
+Emergency & Trauma,Dr. Vikram Joshi,Ground Floor Gate 1,24/7 (Open All Days),2000,"24x7 Ambulance, Trauma Resuscitation, Poison Control"
+Dental Care,Dr. Meera Iyer,3rd Floor West Wing,9:00 AM - 7:00 PM (Mon-Sat),2305,"Root Canal, Orthodontics, Digital Dental X-Ray"
+Radiology & Diagnostics,Dr. Arjun Malhotra,Basement Level 1,7:00 AM - 9:00 PM (Daily),2090,"MRI, CT Scan, Ultrasound, Blood Pathology Lab"

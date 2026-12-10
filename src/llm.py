@@ -53,10 +53,31 @@ SYSTEM_PROMPT = (
 )
 
 
-def is_api_key_configured() -> bool:
-    """Return True if a non-placeholder GROQ_API_KEY is available in the environment."""
+def _resolve_api_key(override_key: str | None = None) -> str:
+    """Resolve GROQ_API_KEY from runtime override, .env/environment, or Streamlit Secrets."""
+    if override_key and override_key.strip():
+        return override_key.strip()
+
     _load_project_env()
-    api_key = os.getenv("GROQ_API_KEY", "").strip()
+    env_key = os.getenv("GROQ_API_KEY", "").strip()
+    if env_key:
+        return env_key
+
+    try:
+        import streamlit as st
+
+        secret_key = str(st.secrets.get("GROQ_API_KEY", "")).strip()
+        if secret_key:
+            return secret_key
+    except Exception:
+        pass
+
+    return ""
+
+
+def is_api_key_configured() -> bool:
+    """Return True if a non-placeholder GROQ_API_KEY is available."""
+    api_key = _resolve_api_key()
     return bool(api_key) and api_key != "your_key_here"
 
 
@@ -111,8 +132,7 @@ def generate_grounded_answer(
         On error, response_text contains a user-friendly explanation and error_message
         records the error summary.
     """
-    _load_project_env()
-    resolved_key = (api_key or os.getenv("GROQ_API_KEY", "")).strip()
+    resolved_key = _resolve_api_key(api_key)
 
     if not resolved_key or resolved_key == "your_key_here":
         msg = (

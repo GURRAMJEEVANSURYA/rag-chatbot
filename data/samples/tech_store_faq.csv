@@ -1,0 +1,15 @@
+id,category,question,answer
+VE-001,Shipping,"How long does standard delivery take for online orders?","Standard shipping takes 3 to 5 business days across major cities and 5 to 7 business days for remote pin codes. Express 24-hour delivery is available for INR 199."
+VE-002,Shipping,"Is free shipping available on VoltEdge Electronics orders?","Yes, orders totaling INR 999 or more qualify for free standard shipping. Orders below INR 999 carry a flat delivery charge of INR 79."
+VE-003,Returns & Refunds,"What is the return window for laptops and smartphones?","Laptops, smartphones, and tablets can be returned or replaced within 7 days of delivery only if unopened or if a hardware defect/transit damage is reported with an unboxing video."
+VE-004,Returns & Refunds,"How long does a refund take after the returned item is picked up?","Refunds are initiated within 48 hours of quality inspection and credited back to your original payment method within 5 to 7 business days."
+VE-005,Warranty,"What warranty coverage comes with VoltEdge laptops and accessories?","All VoltEdge-branded laptops include a 2-year onsite manufacturer warranty, while chargers, keyboards, mice, and audio accessories carry a 1-year replacement warranty."
+VE-006,Warranty,"How can I claim a warranty repair or replacement?","Submit a warranty ticket on support.voltedge.example with your order invoice number and device serial number, or visit any VoltEdge Service Hub between 10:00 AM and 7:00 PM."
+VE-007,Payments & EMI,"Are no-cost EMI plans available on electronics purchases?","Yes, 3-month and 6-month no-cost EMI options are available on orders above INR 10,000 for HDFC, ICICI, SBI, and Axis Bank credit cards."
+VE-008,Payments & EMI,"What payment methods does VoltEdge Electronics accept?","We accept UPI, RuPay/Visa/Mastercard debit and credit cards, net banking, VoltEdge Gift Vouchers, and Cash on Delivery (COD) for orders under INR 25,000."
+VE-009,Student Discounts,"Do college students get a discount on laptops and accessories?","Verified students with a valid .edu/.ac.in email ID receive an extra 8% instant discount on laptops and 15% off bags, keyboards, and monitors."
+VE-010,Store Hours & Support,"What are VoltEdge customer support hours and helpline details?","Customer support operates daily from 8:00 AM to 10:00 PM at 1800-202-9090 or care@voltedge.example."
+VE-011,Order Tracking,"Can I change my delivery address after placing an order?","You can update the shipping address within 2 hours of placing the order from the 'My Orders' dashboard before the parcel is dispatched."
+VE-012,Product Care,"Does VoltEdge offer accidental damage protection plans?","Yes, VoltEdge Shield+ covers liquid spills and screen cracks for 2 years at 10% of the product's invoice price when purchased within 15 days of delivery."
+VE-002,Shipping,"Is free shipping available on VoltEdge Electronics orders?","Yes, orders totaling INR 999 or more qualify for free standard shipping. Orders below INR 999 carry a flat delivery charge of INR 79."
+VE-013,Warranty,"How do I extend my laptop warranty after year two?",

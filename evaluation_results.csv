@@ -11,9 +11,7 @@ How late are undergraduate students allowed to enter the campus hostels at night
 "If I score 96% in my 12th PCM board exams, how much tuition discount can I get?",paraphrased,Students with 95%+ in 10+2 PCM receive a 100% tuition waiver under the GIT Chancellor Merit Scholarship.,GIT-009,"GIT-008, GIT-009, GIT-012",0.4726,"If you score 96 % in your 12th PCM board exams, you qualify for a **100 % tuition waiver** under the GIT Chancellor Merit Scholarship.  
 
 [Source: GIT-009]",Yes,Yes,78.5,
-How many books can an undergraduate take home from the library and what is the late return penalty?,paraphrased,"Undergraduate students can borrow up to 5 books for 14 days, and overdue returns incur a fine of INR 5 per book per day.",GIT-036,"GIT-036, GIT-012, GIT-011",0.6635,"Undergraduate students may borrow up to **5 books** from the library.  
-If a book is returned late, a fine of **INR 5 per book per day** is imposed.  
-[Source: GIT-036]",Yes,Yes,72.0,
+How many books can an undergraduate take home from the library and what is the late return penalty?,paraphrased,"Undergraduate students can borrow up to 5 books for 14 days, and overdue returns incur a fine of INR 5 per book per day.",GIT-036,"GIT-036, GIT-012, GIT-011",0.6635,"Undergraduate students may borrow up to **5 books** from the library, and the late return penalty is **INR 5 per book per day** for overdue returns. [Source: GIT-036]",Yes,Yes,76.7,
 When do the morning college buses reach campus and is there an evening shuttle for students staying late?,paraphrased,Morning buses reach campus by 8:40 AM (departing stops 7:00-7:45 AM); return buses leave at 4:30 PM with a late shuttle at 6:15 PM.,GIT-041,"GIT-041, GIT-040, GIT-032",0.6638,"Morning college buses reach campus by **8:40 AM**.  
 Yes, there is an evening shuttle: an additional late shuttle departs at **6:15 PM** for students staying late for labs and library use.  
 

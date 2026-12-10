@@ -1,6 +1,6 @@
 # RAG Chatbot Evaluation Report
 
-- **Generated:** 2026-12-10 18:19:16
+- **Generated:** 2026-12-10 18:23:51
 - **Model:** `openai/gpt-oss-20b`
 - **Top-k:** `3`
 - **Similarity Threshold:** `0.30`
@@ -12,7 +12,7 @@
 - **In-Dataset Retrieval Accuracy (Factual + Paraphrased):** 100.0%
 - **Overall Grounding Accuracy:** 100.0%
 - **Out-of-Dataset Refusal Accuracy:** 100.0%
-- **Average Answer Quality Score:** 86.4%
+- **Average Answer Quality Score:** 86.7%
 
 ## Detailed Results
 
@@ -26,7 +26,7 @@
 | 6 | How can prospective students contact the Admissions Office? | factual | By phone at +91-80-4123-7800 or +91-80-4123-7801, email at admissions@greenfieldtech.edu.in, or in person at Room 102, Administrative Block. | You can reach the Admissions Office by phone at +91‑80‑4123‑7800 or +91‑80‑4123‑7801, via email at admissions@greenfieldtech.edu.in, or in person at Room 102, Administrative Block. [Source: GIT-054] | Yes | Yes |
 | 7 | How late are undergraduate students allowed to enter the campus hostels at night? | paraphrased | Hostel entry curfew is 9:30 PM on weekdays and 10:30 PM on weekends for undergraduate residents. | Undergraduate residents may enter the campus hostels until 9:30 PM on weekdays and 10:30 PM on weekends. [Source: GIT-022] | Yes | Yes |
 | 8 | If I score 96% in my 12th PCM board exams, how much tuition discount can I get? | paraphrased | Students with 95%+ in 10+2 PCM receive a 100% tuition waiver under the GIT Chancellor Merit Scholarship. | If you score 96 % in your 12th PCM board exams, you qualify for a **100 % tuition waiver** under the GIT Chancellor Merit Scholarship.    [Source: GIT-009] | Yes | Yes |
-| 9 | How many books can an undergraduate take home from the library and what is the late return penalty? | paraphrased | Undergraduate students can borrow up to 5 books for 14 days, and overdue returns incur a fine of INR 5 per book per day. | Undergraduate students may borrow up to **5 books** from the library.   If a book is returned late, a fine of **INR 5 per book per day** is imposed.   [Source: GIT-036] | Yes | Yes |
+| 9 | How many books can an undergraduate take home from the library and what is the late return penalty? | paraphrased | Undergraduate students can borrow up to 5 books for 14 days, and overdue returns incur a fine of INR 5 per book per day. | Undergraduate students may borrow up to **5 books** from the library, and the late return penalty is **INR 5 per book per day** for overdue returns. [Source: GIT-036] | Yes | Yes |
 | 10 | When do the morning college buses reach campus and is there an evening shuttle for students staying late? | paraphrased | Morning buses reach campus by 8:40 AM (departing stops 7:00-7:45 AM); return buses leave at 4:30 PM with a late shuttle at 6:15 PM. | Morning college buses reach campus by **8:40 AM**.   Yes, there is an evening shuttle: an additional late shuttle departs at **6:15 PM** for students staying late for labs and library use.    [Source: GIT-041] | Yes | Yes |
 | 11 | If a student quits before classes start, how much of their tuition money is returned? | paraphrased | Students withdrawing before classes begin receive a 100% tuition refund minus a INR 1,000 processing fee. | If a student quits before classes start, they receive a 100 % tuition refund minus a processing fee of INR 1,000. [Source: GIT-011] | Yes | Yes |
 | 12 | Who won the 2022 FIFA World Cup? | out-of-dataset | I could not find this information in the provided dataset. | I could not find this information in the provided dataset. | Yes | Yes |
