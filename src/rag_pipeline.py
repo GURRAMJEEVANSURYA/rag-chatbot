@@ -32,6 +32,7 @@ def answer_question(
     index: faiss.IndexFlatIP | None = None,
     metadata: list[dict[str, Any]] | None = None,
     embedding_model: SentenceTransformer | None = None,
+    api_key: str | None = None,
 ) -> dict[str, Any]:
     """Run the full RAG pipeline for a single user question.
 
@@ -101,6 +102,7 @@ def answer_question(
         question=cleaned_question,
         records=retrieved_records,
         model=model,
+        api_key=api_key,
     )
 
     is_refusal = REFUSAL_MESSAGE.lower() in answer_text.lower()

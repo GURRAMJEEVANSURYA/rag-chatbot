@@ -154,6 +154,12 @@ python evaluate.py
 
 This evaluates all 15 questions in `tests/test_questions.json`, writes detailed results to `evaluation_results.csv`, and generates `TEST_REPORT.md`.
 
+### Run Unit Tests
+
+```bash
+python -m unittest discover -s tests -p "test_*.py" -v
+```
+
 ---
 
 ## Sample Screenshots

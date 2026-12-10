@@ -90,6 +90,7 @@ def generate_grounded_answer(
     question: str,
     records: list[dict[str, Any]],
     model: str = DEFAULT_LLM_MODEL,
+    api_key: str | None = None,
 ) -> tuple[str, str | None]:
     """Call Groq Chat Completions API with temperature=0 and strict context grounding.
 
@@ -101,6 +102,7 @@ def generate_grounded_answer(
         question: User's question.
         records: Retrieved records passing the similarity threshold.
         model: Groq model identifier.
+        api_key: Optional runtime API key override (falls back to GROQ_API_KEY env var).
 
     Returns:
         Tuple of (response_text, error_message). On success, error_message is None.
@@ -108,19 +110,20 @@ def generate_grounded_answer(
         records the error summary.
     """
     _load_project_env()
-    api_key = os.getenv("GROQ_API_KEY", "").strip()
+    resolved_key = (api_key or os.getenv("GROQ_API_KEY", "")).strip()
 
-    if not api_key or api_key == "your_key_here":
+    if not resolved_key or resolved_key == "your_key_here":
         msg = (
             "GROQ_API_KEY is missing or still set to the placeholder value. "
-            "Please add a valid key from https://console.groq.com to your .env file."
+            "Please add a valid key from https://console.groq.com to your .env file "
+            "or enter one in the sidebar."
         )
         return f"API configuration error: {msg}", msg
 
     user_message = build_user_message(question, records)
 
     try:
-        client = Groq(api_key=api_key)
+        client = Groq(api_key=resolved_key)
         completion = client.chat.completions.create(
             model=model,
             temperature=0,

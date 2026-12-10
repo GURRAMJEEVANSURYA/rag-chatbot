@@ -4,10 +4,9 @@ from __future__ import annotations
 
 from pathlib import Path
 
-import pandas as pd
 import streamlit as st
 
-from evaluate import DEFAULT_TEST_FILE, run_evaluation
+from evaluate import DEFAULT_TEST_FILE, compute_type_breakdown, run_evaluation
 from src.data_loader import compute_file_hash
 from src.embedder import load_embedding_model
 from src.llm import AVAILABLE_LLM_MODELS, is_api_key_configured
@@ -19,6 +18,12 @@ st.set_page_config(
     page_icon="🎓",
     layout="wide",
 )
+
+SAMPLE_QUESTIONS = [
+    ("Factual", "What is the annual tuition fee for the B.Tech program?"),
+    ("Paraphrased", "How late are undergraduate students allowed to enter the campus hostels at night?"),
+    ("Out-of-Dataset", "Who won the 2022 FIFA World Cup?"),
+]
 
 
 @st.cache_resource(show_spinner="Loading sentence-transformer embedding model...")
@@ -39,7 +44,7 @@ def get_default_vector_store():
 
 
 def _init_session_state() -> None:
-    """Initialize chat history and active dataset state in st.session_state."""
+    """Initialize chat history, queued sample prompt, and dataset state."""
     if "messages" not in st.session_state:
         st.session_state.messages = []
     if "custom_store" not in st.session_state:
@@ -50,6 +55,8 @@ def _init_session_state() -> None:
         st.session_state.show_preview = False
     if "eval_results" not in st.session_state:
         st.session_state.eval_results = None
+    if "queued_prompt" not in st.session_state:
+        st.session_state.queued_prompt = None
 
 
 def _render_sources(sources: list[dict]) -> None:
@@ -74,6 +81,53 @@ def _render_sources(sources: list[dict]) -> None:
                 st.divider()
 
 
+def _process_user_prompt(
+    user_prompt: str,
+    top_k: int,
+    threshold: float,
+    selected_model: str,
+    active_index,
+    active_metadata: list[dict],
+    encoder,
+    session_api_key: str,
+) -> None:
+    """Run the RAG pipeline for a user prompt and append both turns to session history."""
+    st.session_state.messages.append({"role": "user", "content": user_prompt})
+    with st.chat_message("user"):
+        st.markdown(user_prompt)
+
+    with st.chat_message("assistant"):
+        with st.spinner("Searching dataset and generating grounded answer..."):
+            result = answer_question(
+                question=user_prompt,
+                k=top_k,
+                threshold=threshold,
+                model=selected_model,
+                index=active_index,
+                metadata=active_metadata,
+                embedding_model=encoder,
+                api_key=session_api_key or None,
+            )
+
+        if result.get("error"):
+            st.error(result["answer"])
+        else:
+            badge = "Refusal (Not in Dataset)" if result["is_refusal"] else "Grounded in Dataset"
+            st.caption(f"Status: {badge}")
+            st.markdown(result["answer"])
+        _render_sources(result["sources"])
+
+    st.session_state.messages.append(
+        {
+            "role": "assistant",
+            "content": result["answer"],
+            "sources": result["sources"],
+            "is_refusal": result["is_refusal"],
+            "error": result.get("error"),
+        }
+    )
+
+
 def main() -> None:
     """Render the Streamlit sidebar, Chat view, and Evaluation view."""
     _init_session_state()
@@ -86,10 +140,18 @@ def main() -> None:
     with st.sidebar:
         st.header("RAG Configuration")
 
-        if not is_api_key_configured():
+        env_key_ready = is_api_key_configured()
+        session_api_key = st.text_input(
+            "Groq API Key (optional if set in .env)",
+            type="password",
+            placeholder="gsk_...",
+            help="Stored only in this browser session. Leave blank if GROQ_API_KEY is configured in .env.",
+        ).strip()
+
+        if not env_key_ready and not session_api_key:
             st.warning(
-                "GROQ_API_KEY is missing or still set to `your_key_here`. "
-                "Add your key from console.groq.com to `.env` to enable LLM answers."
+                "GROQ_API_KEY is missing in `.env`. Add your key from console.groq.com "
+                "to `.env` or paste it above for this session."
             )
 
         selected_model = st.selectbox(
@@ -157,11 +219,12 @@ def main() -> None:
         st.info(f"**Active Dataset:** `{active_name}`\n\n**Indexed Records:** {len(active_metadata)}")
 
         if active_summary:
+            c1, c2 = st.columns(2)
+            c1.metric("Raw Rows", active_summary.get("original_rows", 0))
+            c2.metric("Final Clean", active_summary.get("final_rows", len(active_metadata)))
             st.caption(
-                f"Cleaning summary: {active_summary.get('original_rows', 0)} raw -> "
-                f"{active_summary.get('missing_removed', 0)} missing removed, "
-                f"{active_summary.get('duplicates_removed', 0)} duplicates removed -> "
-                f"{active_summary.get('final_rows', len(active_metadata))} final"
+                f"Removed {active_summary.get('missing_removed', 0)} missing & "
+                f"{active_summary.get('duplicates_removed', 0)} duplicate rows."
             )
 
         col_preview, col_clear = st.columns(2)
@@ -185,7 +248,6 @@ def main() -> None:
             preview_cols = [c for c in ["id", "category", "question", "answer"] if c in active_df.columns]
             st.dataframe(active_df[preview_cols] if preview_cols else active_df, use_container_width=True)
 
-    # Navigation selector so st.chat_input only appears on the Chat view.
     active_page = st.radio(
         "Section",
         options=["Chat", "Evaluation"],
@@ -194,48 +256,41 @@ def main() -> None:
     )
 
     if active_page == "Chat":
+        with st.expander("Try Sample Questions", expanded=len(st.session_state.messages) == 0):
+            sample_cols = st.columns(len(SAMPLE_QUESTIONS))
+            for idx, (label, sample_q) in enumerate(SAMPLE_QUESTIONS):
+                if sample_cols[idx].button(f"{label}: {sample_q[:34]}...", key=f"sample_{idx}", use_container_width=True):
+                    st.session_state.queued_prompt = sample_q
+
         for message in st.session_state.messages:
             with st.chat_message(message["role"]):
+                if message["role"] == "assistant" and not message.get("error"):
+                    badge = "Refusal (Not in Dataset)" if message.get("is_refusal") else "Grounded in Dataset"
+                    st.caption(f"Status: {badge}")
                 st.markdown(message["content"])
                 if message["role"] == "assistant" and "sources" in message:
                     _render_sources(message["sources"])
 
-        user_prompt = st.chat_input("Ask a question about Greenfield Institute of Technology...")
-        if user_prompt:
-            st.session_state.messages.append({"role": "user", "content": user_prompt})
-            with st.chat_message("user"):
-                st.markdown(user_prompt)
-
-            with st.chat_message("assistant"):
-                with st.spinner("Searching dataset and generating grounded answer..."):
-                    result = answer_question(
-                        question=user_prompt,
-                        k=top_k,
-                        threshold=threshold,
-                        model=selected_model,
-                        index=active_index,
-                        metadata=active_metadata,
-                        embedding_model=encoder,
-                    )
-
-                if result.get("error"):
-                    st.error(result["answer"])
-                else:
-                    st.markdown(result["answer"])
-                _render_sources(result["sources"])
-
-            st.session_state.messages.append(
-                {
-                    "role": "assistant",
-                    "content": result["answer"],
-                    "sources": result["sources"],
-                }
+        typed_prompt = st.chat_input("Ask a question about Greenfield Institute of Technology...")
+        active_prompt = typed_prompt or st.session_state.queued_prompt
+        if active_prompt:
+            st.session_state.queued_prompt = None
+            _process_user_prompt(
+                user_prompt=active_prompt,
+                top_k=top_k,
+                threshold=threshold,
+                selected_model=selected_model,
+                active_index=active_index,
+                active_metadata=active_metadata,
+                encoder=encoder,
+                session_api_key=session_api_key,
             )
     else:
-        st.subheader("Evaluation")
+        st.subheader("Evaluation: Retrieval Accuracy & Answer Quality")
         st.write(
             "Run the benchmark suite (`tests/test_questions.json`) against the active settings "
-            "to measure retrieval accuracy and strict grounding."
+            "to compare retrieval accuracy, strict grounding, and answer quality across factual, "
+            "paraphrased, and out-of-dataset questions."
         )
 
         if st.button("Run Evaluation Suite", type="primary"):
@@ -248,17 +303,32 @@ def main() -> None:
                     index=active_index,
                     metadata=active_metadata,
                     embedding_model=encoder,
+                    api_key=session_api_key or None,
                 )
             st.session_state.eval_results = (results_df, metrics)
 
         if st.session_state.eval_results is not None:
             results_df, metrics = st.session_state.eval_results
-            m1, m2, m3, m4 = st.columns(4)
-            m1.metric("Overall Retrieval Accuracy", f"{metrics['overall_retrieval_pct']:.1f}%")
-            m2.metric("In-Dataset Retrieval Accuracy", f"{metrics['in_dataset_retrieval_pct']:.1f}%")
-            m3.metric("Overall Grounding Accuracy", f"{metrics['overall_grounding_pct']:.1f}%")
+            m1, m2, m3, m4, m5 = st.columns(5)
+            m1.metric("Overall Retrieval", f"{metrics['overall_retrieval_pct']:.1f}%")
+            m2.metric("In-Dataset Retrieval", f"{metrics['in_dataset_retrieval_pct']:.1f}%")
+            m3.metric("Grounding Accuracy", f"{metrics['overall_grounding_pct']:.1f}%")
             m4.metric("Out-of-Dataset Refusal", f"{metrics['out_of_dataset_refusal_pct']:.1f}%")
+            m5.metric("Answer Quality", f"{metrics['avg_answer_quality_pct']:.1f}%")
 
+            breakdown_df = compute_type_breakdown(results_df)
+            if not breakdown_df.empty:
+                st.markdown("#### Comparison by Question Type")
+                col_tbl, col_chart = st.columns([1, 1])
+                with col_tbl:
+                    st.dataframe(breakdown_df, use_container_width=True, hide_index=True)
+                with col_chart:
+                    chart_df = breakdown_df.set_index("Type")[
+                        ["Retrieval Accuracy (%)", "Grounding Accuracy (%)", "Answer Quality (%)"]
+                    ]
+                    st.bar_chart(chart_df)
+
+            st.markdown("#### Per-Question Results")
             display_cols = [
                 "Question",
                 "Type",
@@ -266,6 +336,7 @@ def main() -> None:
                 "Actual Answer",
                 "Retrieved Correctly",
                 "Correctly Grounded",
+                "Answer Quality (%)",
             ]
             st.dataframe(results_df[display_cols], use_container_width=True)
             st.success("Saved `evaluation_results.csv` and regenerated `TEST_REPORT.md`.")
