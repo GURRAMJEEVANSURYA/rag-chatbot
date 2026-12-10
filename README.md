@@ -97,7 +97,7 @@ rag-chatbot/
 
 **Windows (PowerShell):**
 ```powershell
-git clone <your-github-repo-url>
+git clone https://github.com/GURRAMJEEVANSURYA/rag-chatbot.git
 cd rag-chatbot
 python -m venv venv
 .\venv\Scripts\Activate.ps1
@@ -105,7 +105,7 @@ python -m venv venv
 
 **macOS / Linux:**
 ```bash
-git clone <your-github-repo-url>
+git clone https://github.com/GURRAMJEEVANSURYA/rag-chatbot.git
 cd rag-chatbot
 python3 -m venv venv
 source venv/bin/activate
