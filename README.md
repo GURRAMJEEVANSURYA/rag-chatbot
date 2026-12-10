@@ -9,7 +9,7 @@ A complete, modular **Retrieval-Augmented Generation (RAG)** chatbot built with 
 Standard LLMs rely on parametric training memory and can hallucinate institution-specific facts such as tuition fees, hostel curfews, or admission cutoffs. This project solves that problem using a two-layer grounded RAG pipeline:
 
 1. **Semantic Retrieval (`all-MiniLM-L6-v2` + `faiss.IndexFlatIP`)**: Finds the most relevant FAQ records by cosine similarity.
-2. **Threshold Gating + Strict LLM Prompting (Groq `llama-3.3-70b-versatile`)**: Skips the LLM completely if no record meets the similarity threshold, and instructs the LLM to answer *only* from the retrieved records with `[Source: ID]` citations—or return `"I could not find this information in the provided dataset."`
+2. **Threshold Gating + Strict LLM Prompting (Groq `openai/gpt-oss-20b`)**: Skips the LLM completely if no record meets the similarity threshold, and instructs the LLM to answer *only* from the retrieved records with `[Source: ID]` citations—or return `"I could not find this information in the provided dataset."`
 
 ---
 
@@ -47,7 +47,7 @@ Streamlit UI (Chat History, Expandable Sources, Sidebar Controls, Evaluation Vie
 - **Generic Document Chunking (`src/document_builder.py`)**: Formats FAQ records cleanly (`Category / Question / Answer`) and falls back to `"column: value"` formatting for arbitrary uploaded datasets.
 - **Persistent Vector Indexing (`src/vector_store.py`)**: Builds and caches a `faiss.IndexFlatIP` index inside `index/` and automatically rebuilds whenever the dataset SHA-256 hash changes.
 - **Threshold-Gated Retrieval (`src/retriever.py`)**: Configurable `top-k` (1–10) and cosine similarity threshold (default `0.30`).
-- **Strict Grounded Generation (`src/llm.py`)**: Uses Groq Chat Completions (`llama-3.3-70b-versatile`, `openai/gpt-oss-20b`, `llama-3.1-8b-instant`) with `temperature=0` and graceful error handling for missing keys, rate limits, or deprecated model names.
+- **Strict Grounded Generation (`src/llm.py`)**: Uses Groq Chat Completions (`openai/gpt-oss-20b`, `openai/gpt-oss-120b`, `qwen/qwen3.8-27b`, and legacy options `llama-3.3-70b-versatile`, `llama-3.1-8b-instant`) with `temperature=0` and graceful error handling for missing keys, rate limits, or deprecated model names.
 - **Interactive Streamlit UI (`app.py`)**: Chat interface with persistent session history, expandable source citations with similarity progress bars, custom CSV/JSON upload, dataset preview, and a built-in **Evaluation** view.
 - **Automated Evaluation (`evaluate.py`)**: Evaluates 15 factual, paraphrased, and out-of-dataset questions and exports `evaluation_results.csv` and `TEST_REPORT.md`.
 
@@ -164,12 +164,17 @@ python -m unittest discover -s tests -p "test_*.py" -v
 
 ## Sample Screenshots
 
-> Add screenshots captured from your running Streamlit session into a `screenshots/` folder:
+### Chat Interface (Grounded Answer with Citation)
+![Chat Interface](screenshots/chat.png)
 
-- **Chat Interface:** `screenshots/chat.png`
-- **Expanded Sources & Similarity Scores:** `screenshots/sources.png`
-- **Out-of-Dataset Refusal:** `screenshots/refusal.png`
-- **Evaluation Dashboard:** `screenshots/evaluation.png`
+### Expanded Sources & Similarity Scores
+![Expanded Sources](screenshots/sources.png)
+
+### Out-of-Dataset Refusal
+![Out-of-Dataset Refusal](screenshots/refusal.png)
+
+### Evaluation Dashboard
+![Evaluation Dashboard](screenshots/evaluation.png)
 
 ---
 
