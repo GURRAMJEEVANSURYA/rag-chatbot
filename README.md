@@ -2,6 +2,9 @@
 
 A complete, modular **Retrieval-Augmented Generation (RAG)** chatbot built with Python, SentenceTransformers, FAISS, the Groq API, and Streamlit. The assistant answers questions **strictly** from a provided FAQ dataset (CSV or JSON) and refuses to answer when the requested information is not present in the dataset.
 
+**Live Deployed App:** https://gurramjeevansurya-rag-chatbot-app-rkg8xn.streamlit.app/  
+**GitHub Repository:** https://github.com/GURRAMJEEVANSURYA/rag-chatbot
+
 ---
 
 ## Project Overview
