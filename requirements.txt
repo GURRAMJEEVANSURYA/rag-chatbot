@@ -1,0 +1,11 @@
+pandas==2.3.3; python_version < "3.12"
+pandas==3.1.2; python_version >= "3.12"
+sentence-transformers==4.1.0; python_version < "3.11"
+sentence-transformers==6.3.0; python_version >= "3.11"
+faiss-cpu==1.16.1
+groq==1.7.0
+streamlit==1.50.0; python_version < "3.12"
+streamlit==1.68.0; python_version >= "3.12"
+python-dotenv==1.2.4
+numpy==2.2.6; python_version < "3.12"
+numpy==2.5.5; python_version >= "3.12"
