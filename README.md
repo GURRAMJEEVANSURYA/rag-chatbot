@@ -127,7 +127,9 @@ pip install -r requirements.txt
 
 #### Step B: Choose Where to Paste the Key
 - **Option 1 — Paste Directly in the Streamlit Sidebar (Fastest for testing):**
-  Run `streamlit run app.py`, open the left sidebar under **RAG Configuration**, and paste your key into **`Groq API Key (optional if set in .env)`**.
+  Run `streamlit run app.py`, open the left sidebar under **RAG Configuration**, and paste your key into **`Groq API Key (optional if set in .env)`** (or use the key shared privately in the assignment submission):
+
+  ![Where to paste Groq API Key in Sidebar](screenshots/api_key_sidebar.png)
 - **Option 2 — Save in a `.env` File (Recommended for local use & `evaluate.py`):**
   **Windows (PowerShell):**
   ```powershell
