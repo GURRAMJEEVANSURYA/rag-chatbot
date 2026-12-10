@@ -1,4 +1,4 @@
-"""Streamlit UI for the Greenfield Institute of Technology RAG FAQ Chatbot."""
+"""Streamlit UI for Surya Chatbot — Grounded RAG Dataset Assistant."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from src.rag_pipeline import DEFAULT_DATASET_PATH, DEFAULT_INDEX_DIR, answer_que
 from src.vector_store import build_index_from_source, get_or_build_index
 
 st.set_page_config(
-    page_title="Greenfield Tech FAQ Chatbot (RAG)",
+    page_title="Surya Chatbot (RAG)",
     page_icon="🎓",
     layout="wide",
 )
@@ -237,7 +237,7 @@ def main() -> None:
                 st.rerun()
 
     # --- MAIN HEADER ---
-    st.title("Greenfield Institute of Technology — FAQ Chatbot")
+    st.title("Surya Chatbot")
     st.caption(
         "Strictly grounded Retrieval-Augmented Generation (RAG) assistant. "
         "Answers are generated solely from the indexed dataset and cite source IDs."
@@ -271,7 +271,7 @@ def main() -> None:
                 if message["role"] == "assistant" and "sources" in message:
                     _render_sources(message["sources"])
 
-        typed_prompt = st.chat_input("Ask a question about Greenfield Institute of Technology...")
+        typed_prompt = st.chat_input("Ask Surya Chatbot a question from the active dataset...")
         active_prompt = typed_prompt or st.session_state.queued_prompt
         if active_prompt:
             st.session_state.queued_prompt = None

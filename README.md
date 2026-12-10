@@ -1,4 +1,4 @@
-# Greenfield Institute of Technology — Grounded RAG FAQ Chatbot
+# Surya Chatbot — Grounded RAG Dataset Chatbot
 
 A complete, modular **Retrieval-Augmented Generation (RAG)** chatbot built with Python, SentenceTransformers, FAISS, the Groq API, and Streamlit. The assistant answers questions **strictly** from a provided FAQ dataset (CSV or JSON) and refuses to answer when the requested information is not present in the dataset.
 
