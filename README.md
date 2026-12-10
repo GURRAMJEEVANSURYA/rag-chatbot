@@ -117,24 +117,35 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 3. Get a Free Groq API Key & Configure `.env`
+### 3. Get Your Free Groq API Key & Where to Paste It
 
-1. Sign up or log in at [console.groq.com](https://console.groq.com).
-2. Navigate to **API Keys** and create a new secret key.
-3. Copy `.env.example` to `.env` and replace `your_key_here` with your key:
+> **Note:** For security, no API key is committed to this public repository. Follow the steps below to get a free key in under a minute and paste it into the app or `.env`.
 
-**Windows (PowerShell):**
-```powershell
-Copy-Item .env.example .env
-```
-**macOS / Linux:**
-```bash
-cp .env.example .env
-```
-Edit `.env`:
-```env
-GROQ_API_KEY=gsk_your_actual_groq_api_key
-```
+#### Step A: Get a Free Groq API Key
+1. Go to [console.groq.com/keys](https://console.groq.com/keys) and sign in (Google/GitHub sign-in works).
+2. Click **Create API Key**, give it any name (e.g., `rag-chatbot`), and copy the key (`gsk_...`).
+
+#### Step B: Choose Where to Paste the Key
+- **Option 1 — Paste Directly in the Streamlit Sidebar (Fastest for testing):**
+  Run `streamlit run app.py`, open the left sidebar under **RAG Configuration**, and paste your key into **`Groq API Key (optional if set in .env)`**.
+- **Option 2 — Save in a `.env` File (Recommended for local use & `evaluate.py`):**
+  **Windows (PowerShell):**
+  ```powershell
+  Copy-Item .env.example .env
+  ```
+  **macOS / Linux:**
+  ```bash
+  cp .env.example .env
+  ```
+  Open `.env` and paste your key:
+  ```env
+  GROQ_API_KEY=gsk_your_actual_groq_api_key
+  ```
+- **Option 3 — Streamlit Community Cloud Deployment:**
+  In **App Settings → Secrets**, paste:
+  ```toml
+  GROQ_API_KEY = "gsk_your_actual_groq_api_key"
+  ```
 
 ---
 
